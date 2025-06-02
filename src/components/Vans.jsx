@@ -21,6 +21,7 @@ export default function Vans() {
     <div key={van.id} className="van-tile">
       <Link
         to={van.id}
+        state={{ search: searchParams.toString(), type: typeFilter }}
         aria-label={`View details for ${van.name} priced at ${van.price} per day.`}
       >
         <img src={van.imageUrl} />
@@ -47,13 +48,11 @@ export default function Vans() {
 
   function handleFilterChange(key, value) {
     setSearchParams((prevParams) => {
-      if (value === null)
-        prevParams.delete(key);
-      else
-      prevParams.set(key, value);
+      if (value === null) prevParams.delete(key);
+      else prevParams.set(key, value);
 
       return prevParams;
-    })
+    });
   }
 
   return (
@@ -61,12 +60,40 @@ export default function Vans() {
       <div className="van-list-container">
         <h1>Explore our van options</h1>
         <div className="van-list-filter-buttons">
-        <button onClick={() => handleFilterChange("type", "simple")} className={`van-type simple` + (typeFilter === "simple" ? " selected" : "")}>Simple</button>
-        <button onClick={() => handleFilterChange("type", "luxury")} className={`van-type luxury` + (typeFilter === "luxury" ? " selected" : "")}>Luxury</button>
-        <button onClick={() => handleFilterChange("type", "rugged")} className={`van-type rugged` + (typeFilter === "rugged" ? " selected" : "")}>Rugged</button>
-        { typeFilter && <button onClick={() => handleFilterChange("type", null)} className="van-type clear-filters">Clear</button> }
+          <button
+            onClick={() => handleFilterChange('type', 'simple')}
+            className={
+              `van-type simple` + (typeFilter === 'simple' ? ' selected' : '')
+            }
+          >
+            Simple
+          </button>
+          <button
+            onClick={() => handleFilterChange('type', 'luxury')}
+            className={
+              `van-type luxury` + (typeFilter === 'luxury' ? ' selected' : '')
+            }
+          >
+            Luxury
+          </button>
+          <button
+            onClick={() => handleFilterChange('type', 'rugged')}
+            className={
+              `van-type rugged` + (typeFilter === 'rugged' ? ' selected' : '')
+            }
+          >
+            Rugged
+          </button>
+          {typeFilter && (
+            <button
+              onClick={() => handleFilterChange('type', null)}
+              className="van-type clear-filters"
+            >
+              Clear
+            </button>
+          )}
 
-        {/* <Link to={genNewSearchParams("type", "simple")} className="van-type simple">Simple</Link>
+          {/* <Link to={genNewSearchParams("type", "simple")} className="van-type simple">Simple</Link>
         <Link to={genNewSearchParams("type", "luxury")} className="van-type luxury">Luxury</Link>
         <Link to={genNewSearchParams("type", "rugged")} className="van-type rugged">Rugged</Link>
         { typeFilter && <Link to={genNewSearchParams("type", null)} className="van-type clear-filters">Clear</Link> }*/}

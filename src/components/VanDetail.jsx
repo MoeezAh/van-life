@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router';
+import { useParams, Link, useLocation } from 'react-router';
 
 export default function VanDetail() {
   const params = useParams();
+  const location = useLocation();
   const [van, setVan] = useState(null);
 
   React.useEffect(() => {
@@ -11,10 +12,16 @@ export default function VanDetail() {
       .then((data) => setVan(data.vans));
   }, [params.id]);
 
+  const type = location.state?.type || 'all';
+
   return (
     <div className="van-detail-container">
-      <Link to=".." relative="path" className="back-button">
-        &larr; <span>Back to all vans</span>
+      <Link
+        to={`..${location.state?.search ? `?${location.state.search}` : ''}`}
+        relative="path"
+        className="back-button"
+      >
+        &larr; <span>Back to {type} vans</span>
       </Link>
       {van ? (
         <div className="van-detail">
