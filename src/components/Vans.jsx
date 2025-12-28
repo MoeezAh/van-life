@@ -1,6 +1,14 @@
 import React from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useSearchParams, useLoaderData } from 'react-router';
 import { getVans } from '../api';
+
+export function loader() {
+  async function loadVans() {
+    return await getVans();
+  }
+
+  return loadVans();
+}
 
 export default function Vans() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -9,6 +17,8 @@ export default function Vans() {
   const [error, setError] = React.useState(null);
 
   const typeFilter = searchParams.get('type');
+
+  console.log(useLoaderData());
 
   React.useEffect(() => {
     async function loadVans() {
@@ -28,7 +38,9 @@ export default function Vans() {
 
   const displayedVans = typeFilter
     ? (Array.isArray(vans) ? vans : []).filter((van) => van.type == typeFilter)
-    : (Array.isArray(vans) ? vans : []);
+    : Array.isArray(vans)
+    ? vans
+    : [];
 
   const vanElements = displayedVans.map((van) => (
     <div key={van.id} className="van-tile">
@@ -68,9 +80,10 @@ export default function Vans() {
     });
   }
 
-  if (loading) return <h1 aria-live='polite'>Loading...</h1>;
+  if (loading) return <h1 aria-live="polite">Loading...</h1>;
 
-  if (error) return <h1 aria-live='assertive'>There was an error: {error.message}</h1>;
+  if (error)
+    return <h1 aria-live="assertive">There was an error: {error.message}</h1>;
 
   return (
     <>
